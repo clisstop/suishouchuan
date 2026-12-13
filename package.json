@@ -1,0 +1,20 @@
+{
+  "name": "suishouchuan",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "局域网随手传：手机发，电脑收",
+  "scripts": {
+    "dev": "node server/index.js --dev",
+    "build": "vite build",
+    "server": "node server/index.js",
+    "start": "npm run build && node server/index.js"
+  },
+  "devDependencies": {
+    "vite": "^7.1.0"
+  },
+  "dependencies": {
+    "@jsquash/jpeg": "^1.6.0",
+    "@jsquash/oxipng": "^2.3.0"
+  }
+}

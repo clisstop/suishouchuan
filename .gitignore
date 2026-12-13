@@ -1,0 +1,22 @@
+node_modules/
+dist/
+
+# 本机数据：消息记录、图片、访问日志，绝不入库
+data/
+data-dev/
+*.log
+
+# 单文件 exe 的运行期目录（web 是构建时从 dist 拷来的，不重复入库）
+desktop-exe/web/
+desktop-exe/data/
+
+# 编译产物：exe 只发到 Release，不入库
+desktop-exe/*.exe
+desktop-exe/build.rsp
+
+# 本地工具 / 编辑器
+.workbuddy/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

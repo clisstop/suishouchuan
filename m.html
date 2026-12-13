@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1" />
+  <meta name="theme-color" content="#0e1116" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234c8dff'/%3E%3Cpath d='M9 20l9-9M18 11h-5m5 0v5M9 12v11h11' stroke='%23fff' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <title>随手传</title>
+  <script type="module" src="/src/mob/main.js"></script>
+</head>
+<body>
+<header>
+  <div class="title"><i id="dot"></i>随手传</div>
+  <select id="scope" title="看谁发的">
+    <option value="me">自己</option>
+    <option value="all">全部</option>
+  </select>
+  <button id="selBtn">多选</button>
+  <button id="devChip" title="点一下改这台手机的名字">本机</button>
+  <button id="cfgBtn" title="底栏被手机导航栏挡住？点这里上移">⚙</button>
+</header>
+
+<div id="list"></div>
+
+<!-- 底部停靠栏：固定在整个 App 的可视区底部，只有中间列表滚动 -->
+<div id="dock">
+  <div id="preview"></div>
+
+  <div id="bar">
+    <button id="pic">＋</button>
+    <textarea id="txt" rows="1" placeholder="发点文字、链接或文件…"></textarea>
+    <button id="send">发送</button>
+  </div>
+
+  <div id="actbar">
+    <span class="cnt">已选 <b id="selCnt">0</b></span>
+    <button id="actAll" data-act="all">全选</button>
+    <button class="del" data-act="del">删除</button>
+    <button data-act="exit">取消</button>
+  </div>
+</div>
+
+<div id="newtip">↓ 新消息</div>
+
+<!-- 不限类型：图片进页面里压缩，其它文件原样上传（照片、视频、PDF、压缩包都行） -->
+<input type="file" id="file" multiple hidden />
+<div id="mask">
+  <img id="maskimg" alt="" />
+  <button class="nv prev" id="mvPrev">‹</button>
+  <button class="nv next" id="mvNext">›</button>
+  <div class="vcnt" id="mvCnt"></div>
+  <button class="vsave" id="mvSave">保存</button>
+  <button class="vclose" id="mvClose">✕</button>
+</div>
+
+<div id="sheet">
+  <div class="sh">
+    <div class="sh-tip" id="sheetTip">这条消息</div>
+    <button data-sheet="save">保存图片</button>
+    <button data-sheet="copy">复制文字</button>
+    <button class="del" data-sheet="del">删除</button>
+    <button data-sheet="cancel">取消</button>
+  </div>
+</div>
+
+<div id="cfg">
+  <div class="sh">
+    <div class="sh-tip">底栏被手机导航栏挡住时，把它往上挪</div>
+    <div class="rng"><input type="range" id="dockOffset" min="0" max="180" step="2" /><span id="dockOffsetVal">0px</span></div>
+    <button data-cfg="save">保存</button>
+    <button data-cfg="auto">恢复自动</button>
+    <button data-cfg="cancel">取消</button>
+  </div>
+</div>
+<div id="toast"></div>
+<div id="rename">
+  <div class="box">
+    <h3>给这台手机起个名字</h3>
+    <p>电脑端会用这个名字区分「谁传的」</p>
+    <input id="renameInput" maxlength="12" placeholder="例如：我的小米" />
+    <div class="btns">
+      <button id="renameCancel">取消</button>
+      <button id="renameOk" class="primary">保存</button>
+    </div>
+  </div>
+</div>
+<div id="codebox">
+  <div class="box">
+    <h3>输入访问码</h3>
+    <p>首次使用需要输入电脑端设置的访问码</p>
+    <input id="codeInput" inputmode="numeric" placeholder="访问码" />
+    <button id="codeOk">连接</button>
+  </div>
+</div>
+</body>
+</html>

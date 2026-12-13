@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234c8dff'/%3E%3Cpath d='M9 20l9-9M18 11h-5m5 0v5M9 12v11h11' stroke='%23fff' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <title>随手传 · 电脑端</title>
+  <script type="module" src="/src/pc/main.js"></script>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side">
+    <div class="brand"><i></i>随手传</div>
+    <div class="addr" title="手机浏览器打开这个地址">
+      <code id="phoneUrl">获取中…</code>
+      <button class="mini" id="copyUrl">复制</button>
+    </div>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <label class="sw" id="openDeleteWrap" title="默认关闭时，手机只能删自己传的内容；打开后手机能删所有人的">
+        <input type="checkbox" id="openDelete" />
+        <span>开发模式：手机可删全部</span>
+      </label>
+      <button class="ghost" id="newGroup">+ 新建分组</button>
+      <button class="ghost" id="exportBtn">导出备份 JSON</button>
+      <div class="tip" id="tip">手机连同一个 WiFi，用浏览器打开上面的地址即可发送。</div>
+    </div>
+  </aside>
+
+  <main>
+    <header class="top">
+      <input id="q" placeholder="搜索文字 / 链接 / 来源…" />
+      <div class="top-right">
+        <button id="toggleSel">批量选择</button>
+        <span id="status"><i></i><span>连接中…</span></span>
+      </div>
+    </header>
+    <div class="list" id="list"></div>
+  </main>
+</div>
+
+<div class="batchbar" id="batchbar">
+  <span>已选 <span class="cnt" id="selCnt">0</span> 项</span>
+  <button data-act="all">全选</button>
+  <button data-act="fav">收藏</button>
+  <button data-act="unfav">取消收藏</button>
+  <select id="moveSel"><option value="">移动到分组…</option></select>
+  <button data-act="move">应用</button>
+  <button class="del" data-act="del">删除</button>
+  <span class="sp"></span>
+  <button data-act="clear">取消选择</button>
+</div>
+
+<div id="lb">
+  <button class="lbnav prev" id="lbPrev">‹</button>
+  <img id="lbimg" alt="" />
+  <button class="lbnav next" id="lbNext">›</button>
+  <div class="lbcnt" id="lbCnt"></div>
+  <button class="lbclose" id="lbClose">✕</button>
+</div>
+<div id="newtip">↓ 新消息</div>
+<div id="toast"></div>
+<div id="codebox">
+  <div class="box">
+    <h3>需要访问码</h3>
+    <p>请输入启动服务时设置的访问码</p>
+    <input id="codeInput" inputmode="numeric" placeholder="访问码" />
+    <button id="codeOk">进入</button>
+  </div>
+</div>
+</body>
+</html>
