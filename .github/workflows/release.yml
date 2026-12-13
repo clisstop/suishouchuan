@@ -1,0 +1,59 @@
+name: release-exe
+
+# 推一个 v* tag 就自动编译单文件 exe 并挂到对应 Release。
+# 不想打 tag 时可以在 Actions 页面手动 Run workflow（只构建，不发布）。
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: 安装前端依赖
+        run: npm ci
+
+      - name: 构建前端
+        run: npm run build
+
+      - name: 把 dist 放进 exe 工程
+        shell: pwsh
+        run: Copy-Item -Recurse -Force dist\* desktop-exe\web\
+
+      - name: 编译单文件 exe
+        shell: powershell
+        run: .\desktop-exe\build.ps1
+
+      - name: 打印产物信息
+        shell: pwsh
+        run: |
+          $f = Get-Item 'desktop-exe\随手传.exe'
+          '随手传.exe {0:N0} 字节  sha256={1}' -f $f.Length, (Get-FileHash $f -Algorithm SHA256).Hash.ToLower()
+
+      - name: 上传到 Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release view $env:TAG *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $env:TAG --title "随手传 $env:TAG" --notes "局域网手机→电脑互传，单文件 exe。"
+          }
+          $asset = "desktop-exe\suishouchuan-$($env:TAG).exe"
+          Copy-Item 'desktop-exe\随手传.exe' $asset -Force
+          gh release upload $env:TAG $asset --clobber
