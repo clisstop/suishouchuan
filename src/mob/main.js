@@ -1,6 +1,6 @@
 import './style.css'
 import { api, setCode, setDevice } from '../shared/api.js'
-import { esc, fmtSize, toast as showToast } from '../shared/util.js'
+import { esc, fmtSize, toast as showToast, copyText } from '../shared/util.js'
 import { compressImage } from '../shared/compress.js'
 import { getDevice, saveDeviceName } from '../shared/device.js'
 
@@ -1089,12 +1089,8 @@ sheet.addEventListener('click', async e => {
 
   if (act === 'copy') {
     const text = it.content || location.origin + it.img
-    try {
-      await navigator.clipboard.writeText(text)
-      toast('已复制')
-    } catch {
-      toast('复制失败，请长按文字手动选择')
-    }
+    if (await copyText(text)) toast('已复制')
+    else toast('复制失败，请长按文字手动选择')
     closeSheet()
     return
   }

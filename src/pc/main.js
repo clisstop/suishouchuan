@@ -1,6 +1,6 @@
 import './style.css'
 import { api, setCode } from '../shared/api.js'
-import { esc, fmtSize, timeOf, dayLabel, hostOf, toast, extOf } from '../shared/util.js'
+import { esc, fmtSize, timeOf, dayLabel, hostOf, toast, extOf, copyText } from '../shared/util.js'
 import { devHue } from '../shared/device.js'
 
 const $ = s => document.querySelector(s)
@@ -347,12 +347,8 @@ $('#openDelete').onchange = async e => {
 
 $('#copyUrl').onclick = async () => {
   const u = $('#phoneUrl').textContent.trim()
-  try {
-    await navigator.clipboard.writeText(u)
-    toast('地址已复制')
-  } catch {
-    toast(u)
-  }
+  if (await copyText(u)) toast('地址已复制')
+  else toast(u)
 }
 
 $('#toggleSel').onclick = () => {
@@ -419,12 +415,8 @@ $('#list').addEventListener('click', async e => {
     e.stopPropagation()
     const it = S.items.find(i => i.id === Number(copyBtn.dataset.copy))
     if (!it) return
-    try {
-      await navigator.clipboard.writeText(it.content || location.origin + it.img)
-      toast('已复制')
-    } catch {
-      toast('复制失败，请手动选中')
-    }
+    if (await copyText(it.content || location.origin + it.img)) toast('已复制')
+    else toast('复制失败，请手动选中')
     return
   }
 

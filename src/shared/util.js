@@ -54,3 +54,38 @@ export function toast(msg) {
   clearTimeout(el._t)
   el._t = setTimeout(() => el.classList.remove('on'), 1600)
 }
+
+/* 复制文本：先用 Clipboard API，非安全上下文 / 被拒绝时退回 execCommand。
+   localhost 和 HTTPS 之外（比如 http://192.168.x.x）navigator.clipboard 直接是 undefined，
+   手机上长按手动选能凑合，电脑上就只能报「复制失败」。 */
+export async function copyText(text) {
+  const s = String(text ?? '')
+  try {
+    if (window.isSecureContext && navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(s)
+      return true
+    }
+  } catch {
+    /* 落到下面的兜底 */
+  }
+  try {
+    const ta = document.createElement('textarea')
+    ta.value = s
+    ta.setAttribute('readonly', '')
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;'
+    document.body.appendChild(ta)
+    const sel = window.getSelection()
+    const prev = sel && sel.rangeCount ? sel.getRangeAt(0) : null
+    ta.select()
+    ta.setSelectionRange(0, s.length)
+    const ok = document.execCommand('copy')
+    ta.remove()
+    if (prev && sel) {
+      sel.removeAllRanges()
+      sel.addRange(prev)
+    }
+    return ok
+  } catch {
+    return false
+  }
+}
